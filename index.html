@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSN SD Practice - SD Negeri Kalisari Reban</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header dengan Logo dan Nama Sekolah -->
+    <header class="header">
+        <div class="header-container">
+            <div class="school-info">
+                <img src="logo.svg" alt="Logo SD Negeri Kalisari Reban" class="school-logo">
+                <div class="school-text">
+                    <h1>SD Negeri Kalisari Reban</h1>
+                    <p class="subtitle">Platform Latihan Soal OSN</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-category="matematika">
+                📐 Matematika
+            </button>
+            <button class="tab-btn" data-category="ipa">
+                🔬 IPA
+            </button>
+            <button class="tab-btn" data-category="ips">
+                🌍 IPS
+            </button>
+            <button class="tab-btn" data-category="statistik">
+                📊 Statistik
+            </button>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Kategori Soal (Matematika, IPA, IPS) -->
+            <div id="matematika" class="tab-content active">
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" data-difficulty="semua">Semua Level</button>
+                    <button class="difficulty-btn" data-difficulty="mudah">🟢 Mudah</button>
+                    <button class="difficulty-btn" data-difficulty="sedang">🟡 Sedang</button>
+                    <button class="difficulty-btn" data-difficulty="sulit">🔴 Sulit</button>
+                </div>
+                <div id="quiz-container" class="quiz-container"></div>
+            </div>
+
+            <div id="ipa" class="tab-content">
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" data-difficulty="semua">Semua Level</button>
+                    <button class="difficulty-btn" data-difficulty="mudah">🟢 Mudah</button>
+                    <button class="difficulty-btn" data-difficulty="sedang">🟡 Sedang</button>
+                    <button class="difficulty-btn" data-difficulty="sulit">🔴 Sulit</button>
+                </div>
+                <div id="quiz-container" class="quiz-container"></div>
+            </div>
+
+            <div id="ips" class="tab-content">
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" data-difficulty="semua">Semua Level</button>
+                    <button class="difficulty-btn" data-difficulty="mudah">🟢 Mudah</button>
+                    <button class="difficulty-btn" data-difficulty="sedang">🟡 Sedang</button>
+                    <button class="difficulty-btn" data-difficulty="sulit">🔴 Sulit</button>
+                </div>
+                <div id="quiz-container" class="quiz-container"></div>
+            </div>
+
+            <!-- Statistik -->
+            <div id="statistik" class="tab-content">
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Soal Dikerjakan</h3>
+                            <p class="stat-number" id="total-attempted">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Jawaban Benar</h3>
+                            <p class="stat-number correct" id="total-correct">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Jawaban Salah</h3>
+                            <p class="stat-number wrong" id="total-wrong">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Akurasi</h3>
+                            <p class="stat-number" id="accuracy">0%</p>
+                        </div>
+                    </div>
+
+                    <div class="category-stats">
+                        <h3>Statistik Per Kategori</h3>
+                        <div id="category-stats-container"></div>
+                    </div>
+
+                    <div class="difficulty-stats">
+                        <h3>Statistik Per Tingkat Kesulitan</h3>
+                        <div id="difficulty-stats-container"></div>
+                    </div>
+
+                    <button class="reset-btn" id="reset-stats">🔄 Reset Semua Data</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal untuk Pembahasan -->
+    <div id="explanation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Pembahasan</h2>
+            <div id="explanation-text"></div>
+            <button class="modal-btn" onclick="closeModal()">Lanjut</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
